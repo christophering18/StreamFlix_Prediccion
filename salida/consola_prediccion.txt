@@ -1,0 +1,150 @@
+﻿
+====================================================================================================
+1. DATASET ÚNICO: streamflix.csv
+====================================================================================================
+Usuarios: 60 | Películas: 120 | Interacciones: 1569 | Columnas: 18 (sin columnas de ID) | Versión: 1
+Claves: usuario = nombre_usuario, película = titulo, interacción = par (nombre_usuario, titulo)
+le_gusto = 1 (4-5 estrellas): 376 | le_gusto = 0: 1193 (de ellos 997 sin calificar)
+
+====================================================================================================
+2. TABLA DE EJEMPLOS PARA EL ID3 (atributos conocidos antes de ver la película)
+====================================================================================================
+  coincidencia_genero  géneros de la película que están en sus géneros preferidos: 0 Ninguna, 1 Una, 2+ Varias
+  grupo_edad           edad del usuario: <18 Menor, 18-30 Joven, 31+ Adulto
+  popularidad          puesto por vistas de otros usuarios: 1-10 Alta, 11-30 Media, 31+ Baja
+  valoracion_otros     estrellas promedio de otros: >=3.5 Alta, >=2.5 Media, <2.5 Baja, sin calificaciones SinDatos
+  finalizacion_otros   % visto promedio de otros: >=75 Alta, >=50 Media, <50 Baja, nadie la vio SinDatos
+  duracion             duración: <100 min Corta, 100-130 Media, >130 Larga
+  antiguedad           año de estreno: 2016 o después Reciente, antes Antigua
+  Clase: le_gusto (Sí / No)
+
+  Primeras 5 filas:
+  Fila Coincid.  Edad    Popul. Valorac.  Finaliz.  Durac. Antig.    ¿Le gustó?
+  1    Ninguna   Joven   Media  Alta      Alta      Larga  Antigua   Sí
+  2    Una       Joven   Baja   Alta      Media     Larga  Reciente  No
+  3    Una       Menor   Baja   Alta      Media     Larga  Reciente  No
+  4    Ninguna   Menor   Media  Alta      Media     Larga  Antigua   No
+  5    Ninguna   Joven   Baja   Media     Baja      Corta  Antigua   No
+
+====================================================================================================
+3. ENTROPÍA Y GANANCIA DE INFORMACIÓN EN LA RAÍZ
+====================================================================================================
+Entropía inicial H(S) = 0.7944 bits  (Sí 376 / No 1193)
+
+  Atributo                  H después     Ganancia
+  coincidencia_genero          0.5979       0.1965
+  finalizacion_otros           0.7390       0.0554
+  valoracion_otros             0.7585       0.0360
+  popularidad                  0.7800       0.0144
+  duracion                     0.7905       0.0040
+  grupo_edad                   0.7935       0.0010
+  antiguedad                   0.7942       0.0003
+
+====================================================================================================
+4. ÁRBOL ID3 ENTRENADO CON TODOS LOS DATOS
+====================================================================================================
+ID3 puro (como la guía): 514 nodos, 338 hojas, profundidad 7 → demasiado grande para leerlo.
+ID3 con prepoda (mín. 60 ejemplos, ganancia mín. 0.01): 70 nodos, 49 hojas, profundidad 6
+Simplificado (se juntan ramas que responden lo mismo, 52 nodos menos): 18 nodos, 13 hojas, profundidad 4
+
+Raíz: coincidencia_genero  [Sí 376 / No 1193, H=0.794, ganancia=0.197]
+coincidencia_genero = Ninguna  →  No  (Sí 35 / No 767)
+coincidencia_genero = Una  [Sí 270 / No 402, H=0.972, ganancia de «finalizacion_otros»=0.162]
+│   finalizacion_otros = Alta  →  Sí  (Sí 158 / No 71)
+│   finalizacion_otros = Media  [Sí 102 / No 220, H=0.901, ganancia de «popularidad»=0.025]
+│   │   popularidad = Alta  →  No  (Sí 0 / No 2)
+│   │   popularidad = Media  [Sí 39 / No 47, H=0.994, ganancia de «duracion»=0.065]
+│   │   │   duracion = Corta  →  No  (Sí 7 / No 13)
+│   │   │   duracion = Media  →  No  (Sí 17 / No 28)
+│   │   │   duracion = Larga  →  Sí  (Sí 15 / No 6)
+│   │   popularidad = Baja  →  No  (Sí 63 / No 171)
+│   finalizacion_otros = Baja  →  No  (Sí 10 / No 111)
+│   finalizacion_otros = SinDatos  →  No  (sin ejemplos: mayoría del padre)
+coincidencia_genero = Varias  [Sí 71 / No 24, H=0.815, ganancia de «finalizacion_otros»=0.083]
+│   finalizacion_otros = Alta  →  Sí  (Sí 29 / No 10)
+│   finalizacion_otros = Media  →  Sí  (Sí 35 / No 5)
+│   finalizacion_otros = Baja  →  No  (Sí 7 / No 9)
+│   finalizacion_otros = SinDatos  →  Sí  (sin ejemplos: mayoría del padre)
+
+====================================================================================================
+5. VALIDACIÓN CRUZADA ESTRATIFICADA (5 pliegues, semilla 42)
+====================================================================================================
+Tamaño de los pliegues: 314, 314, 314, 314, 313  (los mismos para todos los modelos)
+
+  Modelo                            Exactitud  Precisión Sensibilidad       F1
+  Clase mayoritaria (línea base)    76.0% ±0.1       0.0%         0.0%   0.000
+  Árbol de reglas del equipo        63.6% ±3.3      37.1%        74.5%   0.495
+  ID3 Java puro (sin poda)          81.6% ±1.8      62.0%        59.6%   0.608
+  ID3 Java puro (con prepoda)       84.3% ±0.6      68.9%        62.5%   0.656
+  Weka J48 (con poda)               83.9% ±1.0      67.5%        63.0%   0.652
+  Weka J48 (sin poda)               81.8% ±1.4      63.8%        55.3%   0.593
+
+Matriz de confusión de "ID3 Java puro (con prepoda)" (suma de los 5 exámenes):
+                 Predijo Sí   Predijo No
+  Real Sí            235          141
+  Real No            106         1087
+
+====================================================================================================
+6. PREDICCIÓN PARA UN USUARIO
+====================================================================================================
+Ana Quispe (10 años) | prefiere [Animación, Romance] | vio 29 películas
+
+  Película (no vista)              Géneros                      ID3 P(Sí)     Predicción Reglas del equipo
+  Dinosaurios en la ciudad         Animación, Aventura, Famili…       69%     Le gustará Recomendar (8/10)
+  Princesa de las nubes            Animación, Fantasía, Famili…       69%     Le gustará Recomendar (6/10)
+  Robots de barrio                 Animación, Comedia, Familiar       69%     Le gustará Recomendar (6/10)
+  Cumbia del corazón               Romance, Comedia                   27%  No le gustará No recomendar (5/10)
+  La reina del baile               Romance, Comedia                   27%  No le gustará No recomendar (5/10)
+  Los guardianes del bosque        Animación, Aventura, Famili…       27%  No le gustará Recomendar (6/10)
+  Comedia de errores               Comedia                             4%  No le gustará No recomendar (2/10)
+  Diario de viaje                  Documental, Aventura                4%  No le gustará No recomendar (0/10)
+
+Camino en el ID3 para "Dinosaurios en la ciudad": coincidencia_genero = Una  →  finalizacion_otros = Alta  →  Sí
+Camino en el árbol de reglas (otros usuarios: 83 % visto, 3.90 estrellas, puesto 7):
+  [Filtros] ¿Tiene al menos un género en común con sus gustos? Sí
+  [Filtros] ¿Es apta para su edad? Sí
+      → Pasa filtros
+  [Visualización] ¿Cuartos redondeados = 4? No
+  [Visualización] ¿Cuartos redondeados = 3? Sí
+      → +3
+  [Calificación] ¿Estrellas redondeadas son 4 o 5? Sí
+      → +3
+  [Popularidad] ¿Está entre las 3 más vistas? No
+  [Popularidad] ¿Está entre las 10 más vistas? Sí
+      → +2
+  Total 8/10 → Recomendar
+
+====================================================================================================
+7. PREDICCIÓN CON DATOS NUEVOS (no están en el dataset)
+====================================================================================================
+El árbol ya entrenado recibe casos que nunca vio y predice si le gustará,
+igual que predecir(arbol, "Adulto", "No") en la Guía Práctica.
+
+Usuario nuevo 1: Usuario Nuevo, 22 años, prefiere [Acción, Ciencia ficción]
+Usuario nuevo 2: Niña Nueva, 11 años, prefiere [Animación, Familiar]
+Película nueva : Código Cóndor (estreno), [Acción, Suspenso], 118 min, 2026 (0 vistas)
+
+  ▶ Usuario Nuevo  +  «Galaxia rebelde» (Ciencia ficción, Acción)
+    Atributos: coincidencia_genero=Varias, grupo_edad=Joven, popularidad=Media, valoracion_otros=Alta, finalizacion_otros=Media, duracion=Media, antiguedad=Reciente
+    Camino ID3: coincidencia_genero = Varias  →  finalizacion_otros = Media  →  Sí
+    Resultado ID3: LE GUSTARÁ → recomendar (probabilidad 86 %)   |   Reglas del equipo: Recomendar (6/10)
+
+  ▶ Usuario Nuevo  +  «Raíces» (Documental, Drama)
+    Atributos: coincidencia_genero=Ninguna, grupo_edad=Joven, popularidad=Baja, valoracion_otros=SinDatos, finalizacion_otros=Media, duracion=Media, antiguedad=Antigua
+    Camino ID3: coincidencia_genero = Ninguna  →  No
+    Resultado ID3: NO le gustará (probabilidad 4 %)   |   Reglas del equipo: No recomendar (0/10)
+
+  ▶ Usuario Nuevo  +  «Código Cóndor (estreno)» (Acción, Suspenso)
+    Atributos: coincidencia_genero=Una, grupo_edad=Joven, popularidad=Baja, valoracion_otros=SinDatos, finalizacion_otros=SinDatos, duracion=Media, antiguedad=Reciente
+    Camino ID3: coincidencia_genero = Una  →  finalizacion_otros = SinDatos  →  No
+    Resultado ID3: NO le gustará (probabilidad 40 %)   |   Reglas del equipo: No recomendar (0/10)
+
+  ▶ Niña Nueva  +  «Mascotas en apuros» (Animación, Comedia, Familiar)
+    Atributos: coincidencia_genero=Varias, grupo_edad=Menor, popularidad=Media, valoracion_otros=Alta, finalizacion_otros=Media, duracion=Corta, antiguedad=Antigua
+    Camino ID3: coincidencia_genero = Varias  →  finalizacion_otros = Media  →  Sí
+    Resultado ID3: LE GUSTARÁ → recomendar (probabilidad 86 %)   |   Reglas del equipo: Recomendar (6/10)
+
+  ▶ Niña Nueva  +  «La cripta» (Terror)
+    Atributos: coincidencia_genero=Ninguna, grupo_edad=Menor, popularidad=Baja, valoracion_otros=SinDatos, finalizacion_otros=Baja, duracion=Larga, antiguedad=Antigua
+    Camino ID3: coincidencia_genero = Ninguna  →  No
+    Resultado: NO APTA para su edad (11 años, la película es +18): no se le ofrece.

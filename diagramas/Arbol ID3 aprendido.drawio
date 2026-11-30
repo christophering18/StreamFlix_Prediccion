@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Arbol ID3 aprendido" id="Arbol_ID3_aprendido">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="v1" value="&lt;b&gt;¿coincidencia_genero?&lt;/b&gt;&lt;br&gt;Sí 376 / No 1193&lt;br&gt;H = 0.794 · ganancia = 0.197" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="210" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 35 / No 767&lt;br&gt;P(Sí) = 4%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="150" y="200" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="&lt;b&gt;¿finalizacion_otros?&lt;/b&gt;&lt;br&gt;Sí 270 / No 402&lt;br&gt;H = 0.972 · ganancia = 0.162" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="400" y="200" width="210" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" value="&lt;b&gt;¿finalizacion_otros?&lt;/b&gt;&lt;br&gt;Sí 71 / No 24&lt;br&gt;H = 0.815 · ganancia = 0.083" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="960" y="200" width="210" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="v5" value="&lt;b&gt;Sí&lt;/b&gt;&lt;br&gt;Sí 158 / No 71&lt;br&gt;P(Sí) = 69%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="100" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v6" value="&lt;b&gt;¿popularidad?&lt;/b&gt;&lt;br&gt;Sí 102 / No 220&lt;br&gt;H = 0.901 · ganancia = 0.025" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="280" y="370" width="210" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="v7" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 10 / No 111&lt;br&gt;P(Sí) = 9%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="520" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v8" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;sin ejemplos&lt;br&gt;(mayoría del padre)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v9" value="&lt;b&gt;Sí&lt;/b&gt;&lt;br&gt;Sí 29 / No 10&lt;br&gt;P(Sí) = 73%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="840" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v10" value="&lt;b&gt;Sí&lt;/b&gt;&lt;br&gt;Sí 35 / No 5&lt;br&gt;P(Sí) = 86%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="980" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v11" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 7 / No 9&lt;br&gt;P(Sí) = 44%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v12" value="&lt;b&gt;Sí&lt;/b&gt;&lt;br&gt;sin ejemplos&lt;br&gt;(mayoría del padre)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="370" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v13" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 0 / No 2&lt;br&gt;P(Sí) = 25%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="100" y="540" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v14" value="&lt;b&gt;¿duracion?&lt;/b&gt;&lt;br&gt;Sí 39 / No 47&lt;br&gt;H = 0.994 · ganancia = 0.065" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="280" y="540" width="210" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="v15" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 63 / No 171&lt;br&gt;P(Sí) = 27%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="520" y="540" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v16" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 7 / No 13&lt;br&gt;P(Sí) = 36%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="160" y="710" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v17" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;Sí 17 / No 28&lt;br&gt;P(Sí) = 38%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="315" y="710" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="v18" value="&lt;b&gt;Sí&lt;/b&gt;&lt;br&gt;Sí 15 / No 6&lt;br&gt;P(Sí) = 70%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="470" y="710" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="Ninguna" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v1" target="v2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="Una" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v1" target="v3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="Varias" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v1" target="v4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="Alta" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v3" target="v5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="Media" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v3" target="v6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="Baja" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v3" target="v7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="SinDatos" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v3" target="v8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="Alta" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v4" target="v9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="Media" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v4" target="v10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="Baja" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v4" target="v11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="SinDatos" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v4" target="v12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="Alta" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v6" target="v13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="Media" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v6" target="v14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="Baja" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v6" target="v15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="Corta" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v14" target="v16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="Media" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v14" target="v17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="Larga" style="endArrow=block;endFill=1;html=1;rounded=0;fontSize=11;fontStyle=1;fontFamily=Helvetica;" edge="1" parent="1" source="v14" target="v18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v36" value="&lt;b&gt;Ganancia en la raíz&lt;/b&gt; (1 569 ejemplos, H(S) = 0.7944 bits)&lt;br&gt;&lt;table cellpadding='2'&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;Atributo&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;H después&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Ganancia&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;coincidencia_genero&lt;/td&gt;&lt;td&gt;0.5979&lt;/td&gt;&lt;td&gt;&lt;b&gt;0.1965&lt;/b&gt; ← raíz&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;finalizacion_otros&lt;/td&gt;&lt;td&gt;0.7390&lt;/td&gt;&lt;td&gt;0.0554&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;valoracion_otros&lt;/td&gt;&lt;td&gt;0.7585&lt;/td&gt;&lt;td&gt;0.0360&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;popularidad&lt;/td&gt;&lt;td&gt;0.7800&lt;/td&gt;&lt;td&gt;0.0144&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;duracion&lt;/td&gt;&lt;td&gt;0.7905&lt;/td&gt;&lt;td&gt;0.0040&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;grupo_edad&lt;/td&gt;&lt;td&gt;0.7935&lt;/td&gt;&lt;td&gt;0.0010&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;antiguedad&lt;/td&gt;&lt;td&gt;0.7942&lt;/td&gt;&lt;td&gt;0.0003&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#999999;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="830" width="400" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="v37" value="&lt;b&gt;Cómo se obtuvo&lt;/b&gt;&lt;br&gt;• ID3 en Java puro (ArbolID3) con las 1 569 interacciones de streamflix.csv (60 usuarios, 120 películas, 376 positivos, 18 columnas sin ID).&lt;br&gt;• Prepoda: no dividir nodos con menos de 60 ejemplos ni con ganancia &amp;lt; 0.01.&lt;br&gt;• Se juntan ramas que responden lo mismo (no cambia ninguna predicción).&lt;br&gt;• Resultado: 18 nodos, 13 hojas, profundidad 4 (sin poda serían 514 nodos).&lt;br&gt;• P(Sí) con Laplace: (Sí + 1) / (total + 2).&lt;br&gt;• Validación cruzada 5 pliegues: 84.3 % de exactitud&lt;br&gt;&amp;nbsp;&amp;nbsp;(línea base 76.0 %, reglas 63.6 %, J48 principal 83.9 %).&lt;br&gt;• Este árbol es la COMPARACIÓN: el modelo que predice es J48 (Weka)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#999999;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="440" y="830" width="430" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="v38" value="&lt;b&gt;Leyenda&lt;/b&gt;&lt;br&gt;Azul: pregunta (atributo elegido por mayor ganancia)&lt;br&gt;Verde: hoja «le gustará» (Sí)&lt;br&gt;Rojo: hoja «no le gustará» (No)&lt;br&gt;Texto de la flecha: valor del atributo&lt;br&gt;H: entropía del nodo en bits&lt;br&gt;Borde discontinuo: rama sin ejemplos" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=8;fillColor=#ffffff;strokeColor=#999999;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="890" y="830" width="280" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

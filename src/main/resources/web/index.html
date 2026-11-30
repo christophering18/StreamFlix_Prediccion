@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StreamFlix</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Cpolygon points='12,9 24,16 12,23' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-izq">
+        <a href="#inicio" class="marca">
+            <svg class="marca-icono" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>
+            <span>StreamFlix</span>
+        </a>
+        <nav id="menu">
+            <a href="#inicio" data-seccion="inicio" class="activo">Inicio</a>
+            <a href="#explorar" data-seccion="explorar">Explorar</a>
+            <a href="#historial" data-seccion="historial">Mi historial</a>
+        </nav>
+    </div>
+    <div class="topbar-der">
+        <div class="busqueda-caja">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" id="busquedaRapida" class="busqueda-top" placeholder="Buscar">
+        </div>
+        <button class="perfil-btn" id="btnAbrirPerfil" title="Cambiar de perfil">
+            <span class="avatar" id="perfilAvatar"></span>
+            <span class="perfil-info"><b id="perfilNombre">Cargando…</b></span>
+            <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- ============================== INICIO ============================== -->
+    <section id="inicio" class="seccion visible">
+        <div id="hero" class="hero"></div>
+
+        <div class="bloque">
+            <div class="bloque-cab">
+                <div>
+                    <h2 id="tituloParaTi">Recomendadas para ti</h2>
+                    <p class="tenue" id="subtituloParaTi">Selección personalizada según tus gustos</p>
+                </div>
+                <a href="#explorar" class="ver-todo">Ver todo</a>
+            </div>
+            <div id="gridParaTi" class="grid-pelis"></div>
+        </div>
+
+        <div class="bloque" id="bloqueGenero">
+            <div class="bloque-cab">
+                <div>
+                    <h2 id="tituloGenero">Porque te gusta…</h2>
+                    <p class="tenue">Títulos afines a tus géneros favoritos</p>
+                </div>
+            </div>
+            <div id="gridGenero" class="grid-pelis"></div>
+        </div>
+
+        <div class="bloque">
+            <div class="bloque-cab">
+                <div>
+                    <h2>Populares en StreamFlix</h2>
+                    <p class="tenue">Lo más visto por la comunidad</p>
+                </div>
+            </div>
+            <div id="gridPopulares" class="grid-pelis"></div>
+        </div>
+    </section>
+
+    <!-- ============================== EXPLORAR ============================== -->
+    <section id="explorar" class="seccion">
+        <div class="cab-seccion">
+            <div>
+                <h1>Explorar</h1>
+                <p class="tenue" id="conteoCatalogo">Catálogo disponible para tu perfil</p>
+            </div>
+            <div class="filtros">
+                <input type="search" id="buscarPelicula" placeholder="Buscar por título…">
+                <select id="filtroGenero"><option value="">Todos los géneros</option></select>
+                <select id="ordenCatalogo">
+                    <option value="puesto">Más populares</option>
+                    <option value="estrellas">Mejor valoradas</option>
+                    <option value="anio">Más recientes</option>
+                    <option value="titulo">Título (A-Z)</option>
+                </select>
+            </div>
+        </div>
+        <div id="gridCatalogo" class="grid-pelis"></div>
+    </section>
+
+    <!-- ============================== MI HISTORIAL ============================== -->
+    <section id="historial" class="seccion">
+        <div class="cab-seccion">
+            <div>
+                <h1>Mi historial</h1>
+                <p class="tenue" id="conteoHistorial">Películas que ya viste y calificaste</p>
+            </div>
+        </div>
+        <div id="gridHistorial" class="grid-pelis"></div>
+    </section>
+</main>
+
+<!-- ============================== MODAL DETALLE PELÍCULA ============================== -->
+<div id="modalPelicula" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja modal-peli">
+        <button class="cerrar" id="cerrarPeli" aria-label="Cerrar">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div id="peliHero" class="modal-banner"></div>
+        <div class="modal-cuerpo">
+            <div class="peli-meta" id="peliMeta"></div>
+            <p class="sinopsis" id="peliSinopsis"></p>
+            <div class="peli-extra" id="peliExtra"></div>
+
+            <div class="caja-calificar" id="cajaCalificar">
+                <h3>Calificar título</h3>
+                <p class="tenue" id="textoCalificar">Indica cuánto viste y tu valoración para afinar tus recomendaciones.</p>
+                <div class="calificar-controles">
+                    <div>
+                        <span class="etiqueta">Progreso visto</span>
+                        <div class="segmentos" id="porcentaje">
+                            <button data-v="25">25 %</button>
+                            <button data-v="50">50 %</button>
+                            <button data-v="75">75 %</button>
+                            <button data-v="100" class="activo">100 %</button>
+                        </div>
+                    </div>
+                    <div id="cajaEstrellas">
+                        <span class="etiqueta">Valoración</span>
+                        <div class="estrellas" id="estrellas">
+                            <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+                        </div>
+                    </div>
+                    <button class="btn" id="btnCalificar">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================== MODAL CAMBIAR PERFIL ============================== -->
+<div id="modalPerfil" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja modal-perfil">
+        <button class="cerrar" id="cerrarPerfil" aria-label="Cerrar">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <h2>Cambiar perfil</h2>
+        <p class="tenue">Selecciona un usuario o crea un perfil nuevo con tus preferencias.</p>
+
+        <div class="pestanas" id="tipoPerfil">
+            <button class="pestana activa" data-tipo="dataset">Perfiles</button>
+            <button class="pestana" data-tipo="nuevo">Perfil nuevo</button>
+        </div>
+
+        <div id="perfilDataset">
+            <input type="search" id="buscarUsuario" class="input-full" placeholder="Buscar por nombre…">
+            <div id="listaUsuarios" class="lista-usuarios"></div>
+        </div>
+
+        <div id="perfilNuevo" class="oculto">
+            <div class="campo-edad">
+                <label><span>Edad: <b id="edadValor">22</b> años</span>
+                    <input type="range" id="edad" min="5" max="99" value="22">
+                </label>
+            </div>
+            <span class="etiqueta">Géneros favoritos</span>
+            <div id="chipsGeneros" class="chips"></div>
+            <button class="btn" id="btnUsarPerfil">Continuar con este perfil</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="cargando" class="cargando oculto"><div class="spinner"></div><span id="textoCargando">Cargando…</span></div>
+<script src="app.js"></script>
+</body>
+</html>

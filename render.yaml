@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: streamflix-prediccion
+    runtime: docker
+    plan: free
+    autoDeploy: true

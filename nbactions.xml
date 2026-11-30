@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hace que la ventana Output de NetBeans muestre bien las tildes y la ñ (salida en UTF-8). -->
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <packagings><packaging>jar</packaging></packagings>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.2.0:exec</goal>
+        </goals>
+        <properties>
+            <exec.vmArgs>-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 --enable-native-access=ALL-UNNAMED</exec.vmArgs>
+            <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
+            <exec.appArgs></exec.appArgs>
+            <exec.mainClass>com.streamflix.app.PrediccionStreamFlix</exec.mainClass>
+            <exec.executable>java</exec.executable>
+        </properties>
+    </action>
+    <action>
+        <actionName>run.single.main</actionName>
+        <packagings><packaging>*</packaging></packagings>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.2.0:exec</goal>
+        </goals>
+        <properties>
+            <exec.vmArgs>-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 --enable-native-access=ALL-UNNAMED</exec.vmArgs>
+            <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
+            <exec.appArgs></exec.appArgs>
+            <exec.mainClass>${packageClassName}</exec.mainClass>
+            <exec.executable>java</exec.executable>
+            <exec.classpathScope>${classPathScope}</exec.classpathScope>
+        </properties>
+    </action>
+    <!-- Clic derecho al proyecto -> Run Maven -> "Abrir frontend web": levanta http://localhost:8080/ -->
+    <action>
+        <actionName>CUSTOM-frontend</actionName>
+        <displayName>Abrir frontend web</displayName>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.2.0:exec</goal>
+        </goals>
+        <properties>
+            <exec.vmArgs>-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 --enable-native-access=ALL-UNNAMED</exec.vmArgs>
+            <exec.args>${exec.vmArgs} -classpath %classpath com.streamflix.web.ServidorWeb</exec.args>
+            <exec.executable>java</exec.executable>
+        </properties>
+    </action>
+</actions>

@@ -1,0 +1,10 @@
+﻿Entropía Inicial: 1.00 bits
+Ganancia de Descuento: 0.61 bits
+Ganancia de Edad: 0.03 bits
+Árbol aprendido:
+  Descuento = No
+      Edad = Adulto  →  No
+      Edad = Joven  →  No
+  Descuento = Sí  →  Sí
+Predicción (Adulto, Sin Descuento): No
+Predicción (Joven, Con Descuento): Sí
